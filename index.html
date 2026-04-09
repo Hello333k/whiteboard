@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="A modern whiteboard app – draw with your finger, pen, or mouse. Features color picker, eraser, zoom, and more.">
+  <title>Whiteboard OS – Draw Freely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="toolbar">
+    <div class="toolbar-group toolbar-brand">
+      <span class="brand-icon">✏️</span>
+      <span class="brand-text">Whiteboard</span>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group" id="tools-group">
+      <button id="btn-pen" class="tool-btn active" title="Pen Tool" data-tool="pen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19l7-7 3 3-7 7-3-3z" />
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+          <path d="M2 2l7.586 7.586" />
+          <circle cx="11" cy="11" r="2" />
+        </svg>
+        <span class="tool-label">Pen</span>
+      </button>
+      <button id="btn-eraser" class="tool-btn" title="Eraser Tool" data-tool="eraser">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L14.6 1.6c.8-.8 2-.8 2.8 0L21.4 5.6c.8.8.8 2 0 2.8L10 20" />
+          <path d="M6 11l4 4" />
+        </svg>
+        <span class="tool-label">Eraser</span>
+      </button>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group" id="size-group">
+      <label class="size-label" for="brush-size">Size</label>
+      <input type="range" id="brush-size" min="1" max="50" value="3">
+      <span id="size-value" class="size-value">3</span>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group" id="colors-group">
+      <div class="color-swatch active" data-color="#1a1a2e" style="background:#1a1a2e" title="Black"></div>
+      <div class="color-swatch" data-color="#e74c3c" style="background:#e74c3c" title="Red"></div>
+      <div class="color-swatch" data-color="#2ecc71" style="background:#2ecc71" title="Green"></div>
+      <div class="color-swatch" data-color="#3498db" style="background:#3498db" title="Blue"></div>
+      <div class="color-swatch" data-color="#f39c12" style="background:#f39c12" title="Orange"></div>
+      <div class="color-swatch" data-color="#9b59b6" style="background:#9b59b6" title="Purple"></div>
+      <div class="color-swatch" data-color="#1abc9c" style="background:#1abc9c" title="Teal"></div>
+      <div class="color-swatch" data-color="#e91e90" style="background:#e91e90" title="Pink"></div>
+      <input type="color" id="custom-color" value="#1a1a2e" title="Custom Color">
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group" id="zoom-group">
+      <button id="btn-zoom-out" class="tool-btn small" title="Zoom Out">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          <line x1="8" y1="11" x2="14" y2="11" />
+        </svg>
+      </button>
+      <span id="zoom-level" class="zoom-level">100%</span>
+      <button id="btn-zoom-in" class="tool-btn small" title="Zoom In">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          <line x1="11" y1="8" x2="11" y2="14" />
+          <line x1="8" y1="11" x2="14" y2="11" />
+        </svg>
+      </button>
+      <button id="btn-zoom-reset" class="tool-btn small" title="Reset Zoom">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group" id="actions-group">
+      <button id="btn-undo" class="tool-btn small" title="Undo (Ctrl+Z)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M3 7v6h6" />
+          <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" />
+        </svg>
+      </button>
+      <button id="btn-redo" class="tool-btn small" title="Redo (Ctrl+Y)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M21 7v6h-6" />
+          <path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13" />
+        </svg>
+      </button>
+      <button id="btn-clear" class="tool-btn danger" title="Clear Everything">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+        </svg>
+        <span class="tool-label">Clear All</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="canvas-wrapper">
+    <canvas id="whiteboard"></canvas>
+    <div id="watermark">This is a whiteboard — use your finger, pen, or left‑click &amp; drag your mouse pointer to
+      write</div>
+  </div>
+
+  <div id="confirm-overlay" class="hidden">
+    <div id="confirm-dialog">
+      <h2>Clear the board?</h2>
+      <p>This will erase everything. This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="dialog-btn cancel">Cancel</button>
+        <button id="confirm-ok" class="dialog-btn ok">Clear Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
